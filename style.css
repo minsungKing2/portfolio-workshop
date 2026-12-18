@@ -145,6 +145,52 @@ ul { list-style: none; }
 .role-box span { display: block; font-size: .78rem; color: var(--muted); }
 .role-box strong { font-size: 1rem; }
 
+/* 이미지가 있는 카드: 데스크톱은 좌 이미지 / 우 정보 */
+.project-top { display: block; }
+.project-top:has(.project-media) {
+  display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start;
+}
+.project-media {
+  margin: 0; aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: 20px; border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.project-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;
+  display: block; transition: transform .5s ease;
+}
+.project:hover .project-media img { transform: scale(1.05); }
+
+@media (max-width: 800px) {
+  .project-top:has(.project-media) { grid-template-columns: 1fr; gap: 20px; }
+  .project-media { aspect-ratio: 16 / 10; }
+  .project-media img { object-position: 50% 20%; }
+}
+
+.project-head { cursor: pointer; }
+.peek { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+.peek b { color: var(--accent-2); margin-right: 8px; }
+.project.open .peek { display: none; }
+
+.toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); font: inherit; font-weight: 600; font-size: .92rem;
+  transition: background .2s, border-color .2s;
+}
+.toggle:hover { background: var(--border); border-color: var(--accent); }
+.toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toggle-icon { color: var(--accent); font-size: 1.1rem; line-height: 1; }
+
+.project-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .4s ease, margin-top .4s ease;
+}
+.project-body-inner { overflow: hidden; min-height: 0; }
+.project.open .project-body { grid-template-rows: 1fr; margin-top: 24px; }
+.project-body:not(:has(*)) { display: none; }
+
 .project-desc { color: #cfcfe0; max-width: 760px; margin-bottom: 20px; }
 .project .chips { margin-bottom: 28px; }
 
