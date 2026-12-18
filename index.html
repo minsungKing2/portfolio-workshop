@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DB 쿼리 최적화와 동시성 문제 해결 경험을 가진 백엔드 개발자 정민성의 포트폴리오">
+  <title>정민성 | 백엔드 개발자 포트폴리오</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#intro" class="nav-logo">정민성<span>.dev</span></a>
+    <nav>
+      <a href="#intro" data-link="intro">소개</a>
+      <a href="#skills" data-link="skills">기술</a>
+      <a href="#projects" data-link="projects">프로젝트</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 소개 -->
+    <section id="intro" class="section hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot"></span> Backend Developer</p>
+        <h1>
+          다양한 아이디어를<br>
+          <span class="grad">서비스로 만드는</span><br>
+          백엔드 개발자 정민성
+        </h1>
+        <p class="lead">
+          안녕하세요. 저는 다양한 아이디어로 개발을 하는 백엔드 개발자 정민성입니다.<br>
+          대용량 데이터 처리와 동시성 문제를 <strong>DB 쿼리 설계</strong>로 해결한 경험이 있습니다.
+        </p>
+        <div class="cta">
+          <a href="#projects" class="btn btn-primary" id="go-projects">프로젝트 보러가기 <span aria-hidden="true">↓</span></a>
+          <a href="#skills" class="btn btn-ghost">기술 스택</a>
+        </div>
+
+        <div class="bento hero-bento">
+          <div class="tile tile-stat">
+            <b>2</b><span>진행한 프로젝트</span>
+          </div>
+          <div class="tile tile-stat">
+            <b>DB</b><span>쿼리 기반 성능 개선</span>
+          </div>
+          <div class="tile tile-wide">
+            <h3>강점</h3>
+            <ul>
+              <li>대용량 데이터를 DB 쿼리로 계산해 속도 개선</li>
+              <li>락과 업데이트 쿼리로 동시성 문제 해결</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술 -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title"><span>01</span> Skills</h2>
+        <div class="bento skills-bento">
+          <div class="tile tile-main">
+            <h3>Backend</h3>
+            <ul class="chips">
+              <li>Java</li><li>Kotlin</li><li>Spring Boot</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <h3>Database</h3>
+            <ul class="chips"><li>MySQL</li></ul>
+          </div>
+          <div class="tile">
+            <h3>Others</h3>
+            <ul class="chips"><li>Python</li><li>Flutter</li><li>Embedded System</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title"><span>02</span> Projects</h2>
+
+        <!-- 네코리 -->
+        <article class="project">
+          <header class="project-head">
+            <div>
+              <p class="project-kind">팀 프로젝트</p>
+              <h3>네코리</h3>
+              <p class="project-sub">고양이 커뮤니티·입양 서비스</p>
+            </div>
+            <div class="role-box">
+              <span>담당 역할</span>
+              <strong>Cat · Tag 도메인 개발</strong>
+            </div>
+          </header>
+
+          <p class="project-desc">
+            고양이 관련 SNS로 다양한 사람들과 커뮤니케이션 할 수 있으며, 고양이를 입양하고 싶을 때,
+            자신이 원하는 외모와 성격의 고양이를 선택하여 입양 할 수 있는 서비스입니다.
+          </p>
+
+          <ul class="chips">
+            <li>Java</li><li>MySQL</li><li>Spring Boot</li><li>Kotlin</li>
+          </ul>
+
+          <div class="bento project-bento">
+            <div class="tile tile-result">
+              <h4>핵심 성과</h4>
+              <p>고양이·태그 CRUD 및 해시태그(#)를 이용하여 자신이 선호하는 고양이를 <strong>DB Query 계산</strong>을 통하여 추천 받을 수 있다.</p>
+            </div>
+
+            <div class="tile trouble">
+              <h4>트러블 슈팅 ①</h4>
+              <dl>
+                <dt>문제</dt><dd>고양이 입양 관련하여 동시성 문제 발생</dd>
+                <dt>해결</dt><dd>락과 업데이트 쿼리로 수정 변경하여 해결</dd>
+              </dl>
+            </div>
+
+            <div class="tile trouble">
+              <h4>트러블 슈팅 ②</h4>
+              <dl>
+                <dt>문제</dt><dd>대용량 데이터를 자바 코드로 계산하여 메모리 예외 및 서버 과부하 발생</dd>
+                <dt>해결</dt><dd>DB에서 계산하도록 변경하여 서비스 속도 향상</dd>
+              </dl>
+            </div>
+
+            <div class="tile tile-wide tile-retro">
+              <h4>회고</h4>
+              <p>대용량 DB를 자바로 계산하게 되면, 메모리가 죽어 DB로 계산하여야 속도가 향상된다는 점에서 DB Query를 잘 만들어야 서비스의 속도가 빨라진다는 것과 DB 지식이 필요하다는 점을 알게 되었다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 고라니 -->
+        <article class="project">
+          <header class="project-head">
+            <div>
+              <p class="project-kind">프로젝트 <span class="badge">작성 중</span></p>
+              <h3>고라니</h3>
+              <p class="project-sub">CNN을 활용한 밭 지키기 서비스</p>
+            </div>
+            <div class="role-box">
+              <span>담당 역할</span>
+              <strong>레드존 좌표 생성 및 학습</strong>
+            </div>
+          </header>
+
+          <p class="project-desc">
+            밭을 좌표(레드존)로 지정하고 실시간 카메라를 설치하여 고라니 등과 같은 야생 동물이 밭에 진입시
+            소음 활성화 및 앱으로 알림을 보내 밭을 지키는 서비스다.
+          </p>
+
+          <ul class="chips">
+            <li>Python</li><li>Flutter</li><li>Embedded System</li>
+          </ul>
+
+          <div class="bento project-bento">
+            <div class="tile tile-result">
+              <h4>핵심 성과</h4>
+              <p class="todo">추후 작성</p>
+            </div>
+            <div class="tile trouble">
+              <h4>트러블 슈팅</h4>
+              <p class="todo">추후 작성</p>
+            </div>
+            <div class="tile tile-wide tile-retro">
+              <h4>회고</h4>
+              <p class="todo">추후 작성</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 정민성 · Backend Developer</footer>
+
+  <script>
+    // 스크롤 위치에 맞춰 메뉴 강조 + 등장 애니메이션
+    const links = document.querySelectorAll('[data-link]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.toggle('active', l.dataset.link === e.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+
+    const reveal = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.tile, .project').forEach((el) => {
+      el.classList.add('reveal');
+      reveal.observe(el);
+    });
+  </script>
+</body>
+</html>
